@@ -1,5 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import googleLogo from "../assets/GOOGLE ADS.png";
+import linkedinLogo from "../assets/LINKEDIN.png";
+import metaLogo from "../assets/META ADS.png";
+import xLogo from "../assets/Xads.png";
+import logoWhite from "../assets/LOGO BRANCA KR.png";
+import logoBlack from "../assets/LOGO KR PRETA.png";
+import logoColor from "../assets/LOGO KR.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -88,39 +95,23 @@ const Icon = {
   ),
 };
 
-/* Brand SVG marks for ad platforms (simplified) */
+/* Brand marks for ad platforms using asset images */
 const BrandMark = ({ name, className = "" }: { name: "meta" | "google" | "linkedin" | "x"; className?: string }) => {
-  switch (name) {
-    case "meta":
-      return (
-        <svg viewBox="0 0 36 36" className={className} aria-label="Meta Ads">
-          <defs><linearGradient id="mg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stopColor="#0081FB"/><stop offset="1" stopColor="#00C6FF"/></linearGradient></defs>
-          <path fill="url(#mg)" d="M6 22c0-6 3-12 8-12 3 0 5 2 7 5 2 3 4 7 7 7 2 0 3-1 3-3s-1-3-3-3c-2 0-3 2-5 5-3 4-5 7-9 7-5 0-8-3-8-6z"/>
-        </svg>
-      );
-    case "google":
-      return (
-        <svg viewBox="0 0 36 36" className={className} aria-label="Google Ads">
-          <path fill="#FBBC04" d="M14 6 5 22a4 4 0 0 0 7 4l9-16a4 4 0 0 0-7-4z"/>
-          <path fill="#34A853" d="M19 22a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/>
-          <path fill="#4285F4" d="M22 6l9 16a4 4 0 0 1-7 4L15 10a4 4 0 0 1 7-4z" opacity=".9"/>
-        </svg>
-      );
-    case "linkedin":
-      return (
-        <svg viewBox="0 0 36 36" className={className} aria-label="LinkedIn Ads">
-          <rect width="36" height="36" rx="6" fill="#0A66C2"/>
-          <path fill="#fff" d="M11 14h3v11h-3zM12.5 9.5a1.7 1.7 0 1 1 0 3.4 1.7 1.7 0 0 1 0-3.4zM16 14h3v1.6c.5-.9 1.7-1.8 3.4-1.8 3.6 0 4.3 2.3 4.3 5.3V25h-3v-4.9c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6V25h-3z"/>
-        </svg>
-      );
-    case "x":
-      return (
-        <svg viewBox="0 0 36 36" className={className} aria-label="X Ads">
-          <rect width="36" height="36" rx="6" fill="#000"/>
-          <path fill="#fff" d="m20.5 16.4 6.4-7.4h-2.1l-5.5 6.4-4.4-6.4H9l6.7 9.8L9 27.4h2.1l5.9-6.8 4.7 6.8H27zM18 19.3l-.7-1L11.7 10h2.5l4.4 6.3.7 1 5.7 8.2h-2.5z"/>
-        </svg>
-      );
-  }
+  const src = {
+    meta: metaLogo,
+    google: googleLogo,
+    linkedin: linkedinLogo,
+    x: xLogo,
+  }[name];
+
+  const alt = {
+    meta: "Meta Ads",
+    google: "Google Ads",
+    linkedin: "LinkedIn Ads",
+    x: "X Ads",
+  }[name];
+
+  return <img src={src} alt={alt} className={`${className} object-contain`} />;
 };
 
 /* ---------- Nav ---------- */
@@ -143,7 +134,9 @@ function Nav() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-all ${scrolled ? "backdrop-blur-xl bg-background/70 border-b border-border" : ""}`}>
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <a href="#top" className="flex items-center gap-2">
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground font-bold">K</span>
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary">
+            <img src={logoBlack} alt="KR" className="h-5 w-5 object-contain" />
+          </span>
           <span className="font-display text-lg font-bold tracking-tight">KR Insights</span>
         </a>
         <nav className="hidden md:flex items-center gap-8">
@@ -244,10 +237,10 @@ function DashboardMockup() {
             <span className="rounded-full bg-primary/20 px-2 py-0.5 text-[10px] font-semibold text-primary">ÓTIMO</span>
           </div>
           <div className="mt-4 flex items-center justify-center">
-            <div className="relative h-32 w-32">
-              <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
+            <div className="relative h-32 w-32 overflow-visible">
+              <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90 overflow-visible" style={{ overflow: "visible" }}>
                 <circle cx="60" cy="60" r="50" stroke="currentColor" strokeWidth="10" fill="none" className="text-secondary"/>
-                <circle cx="60" cy="60" r="50" stroke="currentColor" strokeWidth="10" fill="none" strokeLinecap="round" className="text-primary" strokeDasharray={`${(87/100) * 314} 314`} style={{ filter: "drop-shadow(0 0 8px currentColor)" }}/>
+                <circle cx="60" cy="60" r="50" stroke="currentColor" strokeWidth="10" fill="none" strokeLinecap="round" className="text-primary" strokeDasharray={`${(87/100) * 314} 314`} style={{ filter: "drop-shadow(0 0 8px currentColor)", overflow: "visible" }}/>
               </svg>
               <div className="absolute inset-0 grid place-items-center">
                 <div className="text-center">
@@ -682,7 +675,7 @@ function Integrations() {
               ))}
               <div className="relative grid place-items-center">
                 <div className="grid h-24 w-24 place-items-center rounded-3xl bg-primary text-primary-foreground neon-glow">
-                  <span className="font-display text-2xl font-bold">KR</span>
+                  <img src={logoBlack} alt="KR" className="h-12 w-12 object-contain" />
                 </div>
               </div>
               {brands.slice(2).map((b) => (
@@ -754,7 +747,9 @@ function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-16 grid lg:grid-cols-5 gap-10">
         <div className="lg:col-span-2">
           <div className="flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground font-bold">K</span>
+            <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary">
+              <img src={logoBlack} alt="KR" className="h-5 w-5 object-contain" />
+            </span>
             <span className="font-display text-lg font-bold">KR Insights</span>
           </div>
           <p className="mt-4 max-w-sm text-sm text-muted-foreground">
